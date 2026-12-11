@@ -249,7 +249,7 @@ Pass a configuration object to `zero(config)`:
 ## Support
 
 If you love this project, consider supporting its maintenance:
-- **PayPal**: [Donate](https://www.paypal.me/kyberneees)
+- **GitHub Sponsors**: [Sponsor](https://github.com/sponsors/BackendStack21)
 
 ## License
 

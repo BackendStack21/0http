@@ -81,7 +81,7 @@ Differences from the sequential router, on purpose:
 
 # Support / Donate 💚
 You can support the maintenance of this project: 
-- PayPal: https://www.paypal.me/kyberneees
+- GitHub Sponsors: https://github.com/sponsors/BackendStack21
 
 # Security notes
 

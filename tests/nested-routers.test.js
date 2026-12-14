@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 
@@ -9,7 +9,7 @@ describe('0http - Nested Routers', () => {
     router: require('../lib/router/sequential')()
   })
 
-  it('should successfully register routers', (done) => {
+  it('should successfully register routers', (t, done) => {
     const router1 = require('../lib/router/sequential')()
     router1.get('/url', (req, res, next) => {
       req.body = req.url

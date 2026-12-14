@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 const { Trouter } = require('trouter')
 const sequential = require('../lib/router/sequential')

@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 
@@ -33,7 +33,7 @@ describe('0http - Middlewares Registration', () => {
     return next()
   }
 
-  it('should successfully register middlewares', (done) => {
+  it('should successfully register middlewares', (t, done) => {
     router.use(m0, m1)
     router.use('/v1', m2, m3)
 

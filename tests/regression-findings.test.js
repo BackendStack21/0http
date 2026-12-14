@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 
@@ -15,7 +15,7 @@ const request = require('supertest')
  */
 describe('0http - Regression: findings validation', () => {
   describe('#1 prioRequestsProcessing default', () => {
-    it('should default prioRequestsProcessing to true when omitted but other config is provided', (done) => {
+    it('should default prioRequestsProcessing to true when omitted but other config is provided', (t, done) => {
       // A real-world call: user customizes the router but does NOT mention the flag.
       const { server } = require('../index')({
         router: require('../lib/router/sequential')()
@@ -26,7 +26,7 @@ describe('0http - Regression: findings validation', () => {
       done()
     })
 
-    it('should still honor an explicit false', (done) => {
+    it('should still honor an explicit false', (t, done) => {
       const { server } = require('../index')({
         prioRequestsProcessing: false,
         router: require('../lib/router/sequential')()
@@ -43,7 +43,7 @@ describe('0http - Regression: findings validation', () => {
       router: require('../lib/router/sequential')()
     })
 
-    it('should start the service', (done) => {
+    it('should start the service', (t, done) => {
       // Non-idempotent mutation: append a marker to req.params.id on every request.
       router.get('/item/:id', (req, res) => {
         req.params.id = req.params.id + '!'

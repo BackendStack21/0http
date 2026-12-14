@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "format": "npx standard --fix",
-    "test": "cross-env PORT=3000 NODE_ENV=testing npx nyc --check-coverage --lines 85 node ./node_modules/mocha/bin/mocha tests/*.test.js",
+    "test": "PORT=3000 NODE_ENV=testing npx nyc --check-coverage --lines 85 node ./node_modules/mocha/bin/mocha tests/*.test.js",
     "bench": "node --expose-gc bench.js"
   },
   "repository": {
@@ -32,7 +32,6 @@
     "@types/node": "^24.13.2",
     "body-parser": "^2.3.0",
     "chai": "^6.0.1",
-    "cross-env": "^10.0.0",
     "mitata": "^1.0.34",
     "mocha": "^11.7.6",
     "nyc": "^18.0.0",

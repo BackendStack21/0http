@@ -1,4 +1,4 @@
-/* global describe, it, before, after */
+const { describe, it, before, after } = require('node:test')
 const cero = require('../index')
 const request = require('supertest')
 

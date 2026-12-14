@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 const sequential = require('../lib/router/sequential')
@@ -6,7 +6,7 @@ const zero = require('../index')
 
 describe('0http - Nested Router Error Handling', () => {
   describe('req.url restoration on nested router errors', () => {
-    it('should restore req.url when a nested handler throws synchronously', (done) => {
+    it('should restore req.url when a nested handler throws synchronously', (t, done) => {
       let capturedUrl = null
       let capturedOriginalUrl = null
 
@@ -38,7 +38,7 @@ describe('0http - Nested Router Error Handling', () => {
       done()
     })
 
-    it('should restore req.url when a nested handler calls next(err)', (done) => {
+    it('should restore req.url when a nested handler calls next(err)', (t, done) => {
       let capturedUrl = null
 
       const errorHandler = (err, req, res) => {
@@ -66,7 +66,7 @@ describe('0http - Nested Router Error Handling', () => {
       done()
     })
 
-    it('should restore req.url when a nested async handler rejects', (done) => {
+    it('should restore req.url when a nested async handler rejects', (t, done) => {
       let capturedUrl = null
 
       const errorHandler = (err, req, res) => {
@@ -96,7 +96,7 @@ describe('0http - Nested Router Error Handling', () => {
       })
     })
 
-    it('should invoke the parent error handler, not the nested router default', (done) => {
+    it('should invoke the parent error handler, not the nested router default', (t, done) => {
       let parentHandlerCalled = false
 
       const errorHandler = (err, req, res) => {
@@ -125,7 +125,7 @@ describe('0http - Nested Router Error Handling', () => {
   })
 
   describe('full server integration', () => {
-    it('should return parent error response for nested router errors', (done) => {
+    it('should return parent error response for nested router errors', (t, done) => {
       const errorHandler = (err, req, res) => {
         expect(err).to.be.an('error')
         res.statusCode = 500
@@ -158,7 +158,7 @@ describe('0http - Nested Router Error Handling', () => {
       })
     })
 
-    it('should not corrupt req.url in parent error handler logs', (done) => {
+    it('should not corrupt req.url in parent error handler logs', (t, done) => {
       const loggedUrls = []
 
       const errorHandler = (err, req, res) => {

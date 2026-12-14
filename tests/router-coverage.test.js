@@ -1,4 +1,4 @@
-/* global describe, it, before, after */
+const { describe, it, before, after } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 const queryparams = require('../lib/utils/queryparams')
@@ -110,7 +110,7 @@ describe('0http - Router Coverage', () => {
   })
 
   describe('Router API and Error Handling', () => {
-    before((done) => {
+    before((t, done) => {
       const http = require('../index')({
         router: require('../lib/router/sequential')()
       })

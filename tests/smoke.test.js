@@ -1,4 +1,4 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 const path = require('path')
@@ -12,7 +12,7 @@ describe('0http - Smoke', () => {
     router: require('../lib/router/sequential')()
   })
 
-  it('should successfully register service routes', (done) => {
+  it('should successfully register service routes', (t, done) => {
     router.use(bodyParser.json())
     router.use((req, res, next) => next())
     router.use('/', (req, res, next) => next())

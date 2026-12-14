@@ -1,8 +1,8 @@
-/* global describe, it */
+const { describe, it } = require('node:test')
 const expect = require('chai').expect
 
 describe('0http - Request Processing Priority', () => {
-  it('should enable prioRequestsProcessing', (done) => {
+  it('should enable prioRequestsProcessing', (t, done) => {
     const { server } = require('../index')({
       prioRequestsProcessing: true
     })
@@ -11,7 +11,7 @@ describe('0http - Request Processing Priority', () => {
     done()
   })
 
-  it('should disable prioRequestsProcessing', (done) => {
+  it('should disable prioRequestsProcessing', (t, done) => {
     const { server } = require('../index')({
       prioRequestsProcessing: false
     })
@@ -20,7 +20,7 @@ describe('0http - Request Processing Priority', () => {
     done()
   })
 
-  it('should disable prioRequestsProcessing when server is not supported', (done) => {
+  it('should disable prioRequestsProcessing when server is not supported', (t, done) => {
     const { server } = require('../index')({
       prioRequestsProcessing: true,
       server: { on: () => {} }

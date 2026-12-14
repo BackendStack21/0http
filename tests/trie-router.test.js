@@ -1,4 +1,4 @@
-/* global describe, it, before, after */
+const { describe, it, before, after } = require('node:test')
 const expect = require('chai').expect
 const request = require('supertest')
 const cero = require('../index')
@@ -226,8 +226,8 @@ describe('0http - trie router', () => {
       expect(seen[1]).to.deep.equal(['s', undefined, 'late'])
     })
 
-    it('does not grow with unknown paths or unknown method tokens', function () {
-      if (!global.gc) return this.skip()
+    it('does not grow with unknown paths or unknown method tokens', function (t) {
+      if (!global.gc) return t.skip()
       const r = trie().use((req, res) => res.end()).get('/static', (req, res) => res.end())
       global.gc()
       const before = process.memoryUsage().heapUsed
@@ -243,7 +243,7 @@ describe('0http - trie router', () => {
   describe('end to end with nested routers and errors', () => {
     let server, base
     const log = []
-    before((done) => {
+    before((t, done) => {
       const app = cero({ router: trie({ errorHandler: (err, req, res) => { res.statusCode = 500; res.end('handled:' + err.message) } }) })
       const { router } = app
       router.use((req, res, next) => { log.push('pre ' + req.url); return next() })

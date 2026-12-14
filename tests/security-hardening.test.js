@@ -1,4 +1,4 @@
-/* global describe, it, before, after */
+const { describe, it, before, after } = require('node:test')
 const expect = require('chai').expect
 const cero = require('../index')
 const sequential = require('../lib/router/sequential')
@@ -242,8 +242,8 @@ describe('0http - security hardening (adversarial review 20260906)', () => {
       expect(findCalls.filter((p) => p === longPath)).to.have.lengthOf(2)
     })
 
-    it('unique param traffic does not pin memory in the cache', function () {
-      if (!global.gc) return this.skip()
+    it('unique param traffic does not pin memory in the cache', function (t) {
+      if (!global.gc) return t.skip()
       global.gc()
       const before = process.memoryUsage().heapUsed
 

@@ -95,6 +95,18 @@ You can support the maintenance of this project:
 - **Mount prefixes are stripped from the path only.** The query string never
   becomes part of a nested router's path, so `GET /api/acme?x=/admin` reaches
   the router mounted at `/api/:tenant` as `/?x=/admin`, never as `/admin`.
+- **Double slashes are not collapsed.** A router mounted at `/`, `/api/` or a
+  `RegExp` such as `/^\/api\//` receives `//admin` unchanged, so it cannot reach the child's `/admin` route
+  while skipping a guard the parent registered on `/admin`.
+- **Only paths match.** Request targets that do not start with `/`, such as
+  `GET http://host/admin` or `OPTIONS *`, go to `defaultRoute`, even when a
+  `RegExp` route would match them.
+- **Failed responses stay well framed.** Before an `errorHandler` runs, headers
+  describing the abandoned body (`Content-Length`, `Content-Encoding`, `ETag`,
+  ...) are dropped; all others are kept. If a response with a `Content-Length`
+  fails after it has started but before it was ended, the default handler
+  closes the connection so the next response cannot be read as part of it. A custom `errorHandler` has to
+  handle that case itself (check `res.headersSent`).
 - **Sequential route matching is case-insensitive.** `/Admin`, `/admin` and
   `/ADMIN` all match a route registered as `/admin`. Reverse proxies, WAFs and
   auth layers that classify paths case-sensitively must be aligned accordingly.

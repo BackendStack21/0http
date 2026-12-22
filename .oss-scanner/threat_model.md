@@ -11,7 +11,7 @@
 - Out of scope: `demos/`, `docs/`, `tooling/`, `bench.js`, `tests/`, devDependencies.
 
 ## How to exercise it
-- `npm test` runs the mocha suite in `tests/` (see `tests/security-hardening.test.js` and `tests/regression-findings.test.js`).
+- `npm test` runs the node:test suite in `tests/` (see `tests/security-hardening.test.js` and `tests/regression-findings.test.js`).
 - Minimal server: `const { router, server } = require('./index')(); router.get('/:id', (req, res) => res.end(req.params.id)); server.listen(3000)`.
 
 ## How you rate severity
